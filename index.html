@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport, Policy &amp; Society in Qatar — The Corniche Walk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #8A1538; --maroon-deep: #6b0f2b;
+            --gold: #D4AF37; --gold-light: #f5e6b8;
+            --sand: #f9f6f0; --sea-dark: #0c3352; --sea-mid: #1a5070; --sea-light: #2d7494;
+            --sky-top: #0d253a; --sky-mid: #1a4a6e; --sky-bottom: #5a96b8;
+            --border: #ddd8cf; --text: #1a1a1a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; width: 100%; font-family: 'DM Sans', sans-serif; background: var(--sand); color: var(--text); overflow: hidden; }
+        .shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+        .skip-link { position: absolute; top: -100px; left: 10px; background: var(--maroon); color: #fff; padding: 12px 20px; font-size: 14px; font-weight: 700; z-index: 9999; border-radius: 0 0 6px 6px; text-decoration: none; transition: top 0.2s; }
+        .skip-link:focus { top: 0; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        /* ── NAV ── */
+        .eco-nav { flex: 0 0 auto; background: #111; color: #fff; padding: 10px 25px; border-bottom: 2px solid var(--maroon); z-index: 1001; }
+        .eco-container { display: flex; justify-content: space-between; align-items: center; max-width: 1600px; margin: 0 auto; flex-wrap: wrap; gap: 8px; }
+        .eco-label { font-size: 10px; font-weight: 800; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .eco-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .eco-links a { color: #fff; text-decoration: none; font-size: 11px; font-weight: 600; transition: 0.3s; }
+        .eco-links a:hover { color: var(--gold); }
+
+        /* ── HEADER ── */
+        .hdr { flex: 0 0 auto; padding: 14px 25px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; z-index: 1001; }
+        .hdr-brand { display: flex; align-items: center; gap: 15px; }
+        .hdr-flag { width: 48px; height: 32px; border-radius: 3px; overflow: hidden; border: 1px solid #ccc; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .hdr-flag svg { width: 100%; height: 100%; display: block; }
+        .hdr-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: #111; line-height: 1.2; margin-bottom: 3px; }
+        .hdr-sub { font-size: 11px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+        .hdr-sub a { color: var(--maroon); text-decoration: none; font-weight: 700; }
+        .btn-export { background: var(--maroon); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 5px rgba(138,21,56,0.3); }
+        .btn-export:hover { background: var(--maroon-deep); transform: translateY(-1px); }
+
+        /* ── FILTERS ── */
+        .filter-strip { flex: 0 0 auto; background: #fff; border-bottom: 1px solid var(--border); padding: 10px 25px; z-index: 1001; }
+        .filter-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+        .pill { padding: 6px 14px; background: var(--sand); border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; border: 1px solid transparent; transition: 0.2s; color: #444; }
+        .pill:hover { background: #ece8df; }
+        .pill.active { background: var(--maroon); color: #fff; }
+        .pill-clear { background: transparent; border: none; color: var(--maroon); font-weight: 800; font-size: 11px; cursor: pointer; margin-left: 10px; }
+
+        .pill:focus-visible, .corniche-marker:focus-visible, .btn-export:focus-visible, .close-panel:focus-visible, .pub-link:focus-visible, .eco-links a:focus-visible, .pill-clear:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+        /* ── MAIN ── */
+        .main-content { flex: 1 1 auto; display: flex; flex-direction: row; overflow: hidden; position: relative; }
+
+        /* ── CORNICHE SCENE ── */
+        .corniche-container { flex: 1 1 auto; position: relative; overflow: hidden; z-index: 1; }
+
+        .sky { position: absolute; top: 0; left: 0; right: 0; height: 42%; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%); z-index: 1; }
+        .sun { position: absolute; top: 10%; right: 14%; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle, #fff8e1 0%, #ffd54f 35%, transparent 70%); box-shadow: 0 0 50px 20px rgba(255,213,79,0.25); z-index: 2; }
+
+        /* SKYLINE */
+        .skyline { position: absolute; bottom: 58%; left: 0; right: 0; height: 180px; z-index: 3; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 8%; }
+        .bldg { background: linear-gradient(180deg, #1e3448 0%, #162838 100%); position: relative; flex-shrink: 0; border-radius: 2px 2px 0 0; }
+        .bldg::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(255,200,50,0.06) 7px, rgba(255,200,50,0.06) 9px), repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,200,50,0.04) 10px, rgba(255,200,50,0.04) 12px); }
+        .b1{width:16px;height:70px;} .b2{width:22px;height:105px;border-radius:6px 6px 0 0;} .b3{width:12px;height:80px;} .b4{width:28px;height:145px;border-radius:3px 3px 0 0;} .b5{width:18px;height:115px;}
+        .b-torch{width:14px;height:170px;border-radius:50% 50% 0 0;background:linear-gradient(180deg, var(--gold) 0%, #1e3448 12%);} 
+        .b6{width:24px;height:125px;border-radius:4px 4px 0 0;} .b7{width:16px;height:95px;}
+        .b-mia{width:36px;height:60px;background:linear-gradient(180deg,#2a3e50 0%,#1e3448 100%);position:relative;}
+        .b-mia::before{content:'';position:absolute;top:-18px;left:4px;right:4px;height:18px;background:#2a3e50;border-radius:3px 3px 0 0;}
+        .b8{width:14px;height:78px;} .b9{width:20px;height:92px;border-radius:2px 2px 0 0;} .b10{width:10px;height:65px;} .b11{width:24px;height:130px;} .b12{width:15px;height:75px;} .b13{width:18px;height:100px;border-radius:4px 4px 0 0;} .b14{width:12px;height:60px;}
+        .b-gap{width:6px;height:0;}
+
+        /* SEA */
+        .sea { position: absolute; top: 42%; left: 0; right: 0; bottom: 38%; background: linear-gradient(180deg, var(--sea-dark) 0%, var(--sea-mid) 50%, var(--sea-light) 100%); z-index: 4; overflow: hidden; }
+        .wave { position: absolute; width: 200%; height: 6px; background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 100px); animation: waveMove 10s linear infinite; }
+        .wave-1{top:25%;opacity:0.6;} .wave-2{top:50%;opacity:0.3;animation-duration:14s;animation-direction:reverse;} .wave-3{top:75%;opacity:0.4;animation-duration:12s;}
+        @keyframes waveMove { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+        /* PROMENADE */
+        .promenade { position: absolute; bottom: 0; left: 0; right: 0; height: 38%; z-index: 5; }
+        .promenade-wall { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #a8a090, #c0b8a8, #a8a090); box-shadow: 0 -2px 6px rgba(0,0,0,0.1); }
+        .promenade-surface { position: absolute; top: 6px; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #d0cbc0 0%, #c4beb2 30%, #b8b2a6 100%); background-image: repeating-linear-gradient(90deg, transparent, transparent 70px, rgba(0,0,0,0.025) 70px, rgba(0,0,0,0.025) 71px), repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(0,0,0,0.015) 35px, rgba(0,0,0,0.015) 36px); }
+
+        .walk-path { position: absolute; top: 40%; left: 4%; right: 4%; height: 3px; background: rgba(138,21,56,0.15); border-radius: 2px; z-index: 6; }
+        .walk-path::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, rgba(138,21,56,0.12), rgba(138,21,56,0.12) 12px, transparent 12px, transparent 22px); border-radius: 2px; }
+
+        /* MARKERS */
+        .corniche-marker { position: absolute; z-index: 10; transform: translateX(-50%); cursor: pointer; transition: 0.3s ease; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .marker-pin { width: 50px; height: 50px; background: var(--maroon); border: 3px solid #fff; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(138,21,56,0.4); transition: 0.3s; line-height: 1.1; }
+        .marker-pin .yr { font-size: 14px; font-weight: 800; }
+        .marker-pin .type { font-size: 7px; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.3px; }
+        .marker-stem { width: 2px; height: 18px; background: linear-gradient(180deg, var(--maroon), rgba(138,21,56,0.15)); }
+        .marker-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 6px rgba(212,175,55,0.5); }
+
+        .corniche-marker:hover .marker-pin, .corniche-marker.active .marker-pin { background: var(--gold); color: #111; border-color: #fff; transform: scale(1.15); box-shadow: 0 8px 25px rgba(212,175,55,0.5); }
+        .corniche-marker:hover .marker-stem, .corniche-marker.active .marker-stem { background: linear-gradient(180deg, var(--gold), rgba(212,175,55,0.15)); }
+
+        /* Edited volume marker */
+        .corniche-marker.book-marker .marker-pin { background: var(--gold); color: #111; border-color: #fff; }
+        .corniche-marker.book-marker:hover .marker-pin, .corniche-marker.book-marker.active .marker-pin { background: #fff; color: var(--maroon); border-color: var(--gold); }
+
+        .corniche-status { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.55); color: var(--gold); padding: 7px 18px; border-radius: 20px; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 1px; z-index: 20; backdrop-filter: blur(4px); white-space: nowrap; }
+
+        /* DECORATIVE */
+        .palm-tree { position: absolute; z-index: 7; display: flex; flex-direction: column; align-items: center; }
+        .palm-trunk-el { width: 3px; background: linear-gradient(180deg, #7a6245, #5a4230); border-radius: 1px; }
+        .palm-crown-el { position: relative; width: 30px; height: 15px; }
+        .frond { position: absolute; height: 2px; background: #2a6e35; border-radius: 0 8px 8px 0; transform-origin: left center; left: 50%; }
+
+        /* ── PANEL ── */
+        .panel { flex: 0 0 560px; width: 560px; background: #fff; border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; z-index: 1000; box-shadow: -4px 0 20px rgba(0,0,0,0.05); }
+        .panel-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; color: #888; }
+        .empty-art { font-size: 55px; margin-bottom: 18px; opacity: 0.4; }
+        .panel-hdr { flex: 0 0 auto; padding: 18px 28px; background: #fbfaf7; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .panel-hdr h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #333; font-weight: 800; }
+        .close-panel { background: none; border: none; font-size: 22px; cursor: pointer; color: #aaa; transition: 0.2s; }
+        .close-panel:hover { color: var(--maroon); }
+        .panel-body { flex: 1 1 auto; overflow-y: auto; padding: 28px; scroll-behavior: smooth; }
+
+        .pub-card { border: 1px solid #eee; padding: 28px; border-radius: 10px; margin-bottom: 20px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
+        .pub-year { display: inline-block; font-size: 11px; font-weight: 900; color: var(--maroon); text-transform: uppercase; letter-spacing: 1px; background: #fdf2f5; padding: 5px 10px; border-radius: 4px; margin-bottom: 12px; }
+        .pub-type { display: inline-block; font-size: 10px; font-weight: 700; color: var(--gold); background: #faf5e8; padding: 4px 8px; border-radius: 3px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pub-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; margin: 0 0 8px 0; line-height: 1.3; color: #111; }
+        .pub-authors { font-size: 13px; color: #555; margin-bottom: 6px; font-weight: 500; }
+        .pub-ref { font-size: 13px; color: #777; font-style: italic; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #eee; }
+        .section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #999; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .pub-summary { font-size: 14px; line-height: 1.75; color: #222; margin-bottom: 25px; text-align: justify; }
+        .contrib { background: #faf8f4; padding: 20px; border-left: 4px solid var(--maroon); border-radius: 0 8px 8px 0; margin-bottom: 25px; }
+        .contrib p { font-size: 13.5px; line-height: 1.65; color: #333; }
+        .pub-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; color: #fff; background: var(--maroon); padding: 14px 20px; border-radius: 8px; text-decoration: none; transition: 0.2s; width: 100%; text-align: center; }
+        .pub-link:hover { background: var(--maroon-deep); transform: translateY(-1px); box-shadow: 0 6px 15px rgba(138,21,56,0.25); }
+
+        @media(max-width:1000px) {
+            .main-content { flex-direction: column; }
+            .corniche-container { flex: 1 1 45vh; height: 45vh; }
+            .panel { flex: 1 1 auto; width: 100%; border-left: none; border-top: 1px solid var(--border); }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .wave { animation: none !important; }
+            .corniche-marker { transition: none !important; }
+            .marker-pin { transition: none !important; }
+            .btn-export, .pub-link, .pill { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<a class="skip-link" href="#panel">Skip to publication panel</a>
+
+<div class="shell">
+    <nav class="eco-nav" aria-label="Digital research ecosystem">
+        <div class="eco-container">
+            <span class="eco-label">Digital Research Ecosystem:</span>
+            <div class="eco-links">
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-in-the-Peninsula-/" target="_blank" rel="noopener noreferrer">The Peninsula Archive</a>
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-Publications-Arab-World/" target="_blank" rel="noopener noreferrer">Arab World Publications</a>
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-webpage-/index.html" target="_blank" rel="noopener noreferrer">Personal Webpage</a>
+                <a href="https://mahfoudm33.github.io/Sport-in-Islam-and-Muslim-Communities-Project/" target="_blank" rel="noopener noreferrer">Sport in Islam &amp; Muslim Communities</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hdr">
+        <div class="hdr-brand">
+            <div class="hdr-flag" role="img" aria-label="Flag of Qatar: maroon with white serrated band">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" aria-hidden="true" focusable="false">
+                    <rect width="900" height="600" fill="#8A1538"/>
+                    <polygon fill="#fff" points="0,0 300,0 330,33.3 300,66.6 330,100 300,133.3 330,166.6 300,200 330,233.3 300,266.6 330,300 300,333.3 330,366.6 300,400 330,433.3 300,466.6 330,500 300,533.3 330,566.6 300,600 0,600"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="hdr-title">Sport, Policy &amp; Society in Qatar</h1>
+                <p class="hdr-sub">The Corniche Walk &middot; Prof. Mahfoud Amara &middot; <a href="https://orcid.org/0000-0002-1418-6710" target="_blank" rel="noopener noreferrer">ORCID: 0000-0002-1418-6710</a></p>
+            </div>
+        </div>
+        <button onclick="downloadCSV()" class="btn-export" aria-label="Export full bibliography as CSV file">&#x1F4CA; Export Bibliography (CSV)</button>
+    </header>
+
+    <div class="filter-strip" role="toolbar" aria-label="Filter publications by theme">
+        <div class="filter-scroll" id="pill-bar" role="group" aria-label="Theme filters">
+            <span class="pill" data-theme="Sport policy & governance" role="button" tabindex="0" aria-pressed="false">Sport Policy &amp; Governance</span>
+            <span class="pill" data-theme="Mega-events & FIFA World Cup" role="button" tabindex="0" aria-pressed="false">Mega-events &amp; FIFA World Cup</span>
+            <span class="pill" data-theme="Physical activity & urban space" role="button" tabindex="0" aria-pressed="false">Physical Activity &amp; Urban Space</span>
+            <span class="pill" data-theme="Identity & nation-building" role="button" tabindex="0" aria-pressed="false">Identity &amp; Nation-building</span>
+            <span class="pill" data-theme="Media & discourse" role="button" tabindex="0" aria-pressed="false">Media &amp; Discourse</span>
+            <button class="pill-clear" id="clear-btn" style="display:none" onclick="clearTheme()" aria-label="Clear theme filter">&#x2715; Reset</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="corniche-container" role="region" aria-label="Interactive Doha Corniche publication timeline">
+            <div class="sr-only" role="navigation" aria-label="Accessible publication list">
+                <h2>Qatar Publication Timeline</h2>
+                <ul id="sr-pub-list"></ul>
+            </div>
+
+            <div class="sky" aria-hidden="true"></div>
+            <div class="sun" aria-hidden="true"></div>
+
+            <div class="skyline" aria-hidden="true">
+                <div class="bldg b1"></div><div class="bldg b2"></div><div class="b-gap"></div><div class="bldg b3"></div><div class="bldg b4"></div><div class="bldg b5"></div><div class="b-gap"></div>
+                <div class="bldg b-torch"></div><div class="b-gap"></div><div class="bldg b6"></div><div class="bldg b7"></div><div class="b-gap"></div>
+                <div class="bldg b-mia"></div><div class="b-gap"></div><div class="bldg b8"></div><div class="bldg b9"></div><div class="b-gap"></div>
+                <div class="bldg b10"></div><div class="bldg b11"></div><div class="bldg b12"></div><div class="b-gap"></div><div class="bldg b13"></div><div class="bldg b14"></div>
+            </div>
+
+            <div class="sea" aria-hidden="true">
+                <div class="wave wave-1"></div><div class="wave wave-2"></div><div class="wave wave-3"></div>
+            </div>
+
+            <div class="promenade" aria-hidden="true">
+                <div class="promenade-wall"></div>
+                <div class="promenade-surface">
+                    <div class="walk-path"></div>
+                </div>
+            </div>
+
+            <!-- Markers injected by JS -->
+            <div id="marker-layer" style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;pointer-events:none;"></div>
+
+            <div class="corniche-status" id="corniche-status" aria-hidden="true">CORNICHE WALK &bull; 9 PUBLICATIONS &bull; 2005 &ndash; 2024</div>
+        </div>
+
+        <aside class="panel" id="panel" role="region" aria-label="Publication detail panel" aria-live="polite">
+            <div class="panel-empty" id="panel-empty">
+                <div class="empty-art" aria-hidden="true">&#x1F30A;</div>
+                <h3>Walk the Corniche</h3>
+                <p style="margin-top:14px;font-size:15px;line-height:1.6;max-width:85%;">Click a marker along the Doha waterfront to explore Professor Amara's Qatar-focused publications, abstracts, theoretical contributions, and publisher links.</p>
+            </div>
+            <div id="panel-content" style="display:none;flex-direction:column;height:100%;">
+                <div class="panel-hdr">
+                    <h2 id="panel-label"></h2>
+                    <button class="close-panel" onclick="closePanel()" aria-label="Close publication panel">&#x2715;</button>
+                </div>
+                <div class="panel-body" id="panel-body" tabindex="-1"></div>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script>
+const DATA = [
+    {
+        year: "2005", type: "Article",
+        title: "A 'Modernization' Project from Above? Asian Games \u2013 Qatar 2006",
+        authors: "Mahfoud Amara",
+        ref: "Sport in Society, 8(3), 493\u2013514.",
+        url: "https://doi.org/10.1080/17430430500249217",
+        summary: "This paper examines the political discourse surrounding Qatar's hosting of the 15th Asian Games in Doha \u2013 the first Arab Middle Eastern country to stage the event. It explores how state leaders, politicians, sports personalities, and journalists framed the significance and impact of staging such a mega-event on Qatari society and the wider Gulf region. The analysis is situated within debates about modernisation in Arabo-Islamic contexts, the crisis of post-colonial ideologies (Nasserism, Ba'athism), and the contemporary geopolitical positioning of Qatar as a new centre for international sport.",
+        contribution: "Establishes a foundational critical framework for understanding sport mega-events in the Gulf as state-led modernisation projects. Argues for de-orientalising Western discourse about sport in Muslim societies and for developing new analytical tools beyond globalist Western visions.",
+        tags: ["Sport policy & governance", "Mega-events & FIFA World Cup", "Identity & nation-building"]
+    },
+    {
+        year: "2010", type: "Article",
+        title: "Transnational Network Formation through Sports Related Regional Development Projects in the Arabian Peninsula",
+        authors: "Mahfoud Amara and Eleni Theodoraki",
+        ref: "International Journal of Sport Policy, 2(2), 135\u2013158.",
+        url: "https://doi.org/10.1080/19406940.2010.488060",
+        summary: "This study explores how sport-related urban regeneration and investment projects in the Arabian Peninsula have facilitated transnational network formation. Using three case studies \u2013 the Doha 2006 Asian Games, the Bahrain Formula 1 Grand Prix, and the Manchester United Football Academy in Dubai \u2013 it traces how local capital is injected into global markets and how global investment reshapes regional economies. The paper examines the interplay between political elites, sovereign wealth funds, and international sport organisations.",
+        contribution: "Pioneers the application of network theory to Gulf sport development. Demonstrates how sport functions as a connective mechanism between local political-economic elites and global corporate interests, producing new forms of transnational governance beyond orthodox ideological agendas.",
+        tags: ["Sport policy & governance", "Mega-events & FIFA World Cup"]
+    },
+    {
+        year: "2018", type: "Chapter",
+        title: "Physical Activity and Practice in the Arab World",
+        authors: "Mahfoud Amara",
+        ref: "In: Routledge Handbook of Physical Activity Policy and Practice, Routledge.",
+        url: "https://www.routledge.com/Routledge-Handbook-of-Physical-Activity-Policy-and-Practice/Piggin-Mansfield-Weed/p/book/9781138943087",
+        summary: "This chapter provides a comprehensive overview of physical activity patterns, policies, and cultural practices across the Arab world, with particular attention to Qatar and the Gulf states. It examines how national visions (such as Qatar National Vision 2030) frame physical activity within broader modernisation and public health agendas. The chapter also addresses culturally specific barriers, including gender norms, climate, urbanisation, and the negotiation between traditional leisure practices and globalised sport-for-health paradigms.",
+        contribution: "Offers one of the first systematic analyses of physical activity policy in the Arab world within a global handbook. Highlights the need for culturally grounded policy frameworks that account for local epistemologies of the body, health, and movement, rather than importing Western public health models uncritically.",
+        tags: ["Physical activity & urban space", "Sport policy & governance", "Identity & nation-building"]
+    },
+    {
+        year: "2021", type: "Chapter",
+        title: "Place and Space of Global Sport in the Gulf Region: Promotion, Development and Identity Narratives",
+        authors: "Mahfoud Amara",
+        ref: "In: Azzali, S., Mazzetto, S., Petruccioli, A. (eds) Urban Challenges in the Globalizing Middle-East, The Urban Book Series. Springer.",
+        url: "https://link.springer.com/book/10.1007/978-981-16-1498-2",
+        summary: "This chapter analyses the spatial and symbolic dimensions of sport infrastructure in the Gulf, focusing on how Qatar and neighbouring states have transformed their urban landscapes through sport mega-projects. It examines the interplay between place-making, sport promotion, national development strategies, and identity narratives, situating sport venues as architectural and ideological statements within the rapid urbanisation of Gulf cities.",
+        contribution: "Integrates urban studies with sport sociology to demonstrate how Gulf sport architecture functions simultaneously as modernisation infrastructure, diplomatic signalling, and identity construction. Provides a spatial-theoretical lens rarely applied to Gulf sport studies.",
+        tags: ["Physical activity & urban space", "Identity & nation-building", "Sport policy & governance"]
+    },
+    {
+        year: "2021", type: "Chapter",
+        title: "Sport at Home, Sport in the World: Evaluating Qatar's Sports Strategy from Above and Below",
+        authors: "John McManus and Mahfoud Amara",
+        ref: "In: Zweiri, M., Al Qawasmi, F. (eds), Qatar. Springer Singapore.",
+        url: "https://link.springer.com/book/10.1007/978-981-16-1391-6",
+        summary: "This chapter evaluates Qatar's dual-track sports strategy: the external projection of the country as a global sport hub (hosting mega-events, sponsoring European football clubs, building world-class facilities) and the internal reality of domestic sport development, participation, and grassroots engagement. It critically assesses whether the top-down strategy translates into meaningful outcomes for local communities and Qatari citizens.",
+        contribution: "Provides a rare dual-level critical assessment that challenges the assumption that external sport diplomacy automatically produces internal sport development. Introduces the 'above and below' framework for evaluating Gulf sport strategies beyond their international visibility.",
+        tags: ["Sport policy & governance", "Mega-events & FIFA World Cup", "Identity & nation-building"]
+    },
+    {
+        year: "2021", type: "Chapter",
+        title: "Sport and Development in Qatar",
+        authors: "Mahfoud Amara and Wadih Ishac",
+        ref: "In: Tinaz, C., Knott, B. (eds) Sport and Development in Emerging Nations, Routledge.",
+        url: "https://www.routledge.com/Sport-and-Development-in-Emerging-Nations/Tinaz-Knott/p/book/9780367432515",
+        summary: "This chapter provides a comprehensive analysis of sport development policy in Qatar, tracing the evolution from early state investments in elite sport infrastructure to the broader socio-economic diversification strategy encapsulated in Qatar National Vision 2030. It examines the institutional architecture of Qatari sport \u2013 including the roles of the Qatar Olympic Committee, Aspire Academy, and the Supreme Committee for Delivery and Legacy \u2013 and evaluates how international sport dynamics intersect with domestic policy priorities.",
+        contribution: "Positions Qatar as a distinctive case within the sport-for-development literature, where development is driven not by NGO intervention but by state-led vision and sovereign wealth. Demonstrates that conventional sport development frameworks from the Global North do not adequately explain the Qatari model.",
+        tags: ["Sport policy & governance", "Identity & nation-building"]
+    },
+    {
+        year: "2022", type: "Chapter",
+        title: "Culture and the World Cup: The Case of Qatar",
+        authors: "Mahfoud Amara and Youcef Bouandel",
+        ref: "In: Chadwick, S., Widdop, P., Anagnostopoulos, C., Parnell, D. (eds) The Business of the FIFA World Cup, Routledge.",
+        url: "https://www.routledge.com/The-Business-of-the-FIFA-World-Cup/Chadwick-Widdop-Anagnostopoulos-Parnell/p/book/9780367710460",
+        summary: "This chapter examines the cultural dimensions of Qatar's hosting of the 2022 FIFA World Cup, moving beyond economic and political analyses to explore how the tournament intersected with questions of cultural identity, Islamic values, and Arab hospitality. It investigates how Qatar navigated the tension between global expectations of a standardised mega-event experience and the desire to project a distinctly Arab-Islamic cultural identity on the world stage.",
+        contribution: "Advances the argument that the 2022 World Cup was not merely a sporting or economic event but a site of cultural negotiation between Western universalist expectations and locally grounded cultural-religious values. Challenges the reductive framing of the tournament through corruption and labour narratives alone.",
+        tags: ["Mega-events & FIFA World Cup", "Identity & nation-building", "Media & discourse"]
+    },
+    {
+        year: "2024", type: "Edited Volume",
+        title: "The 2022 FIFA World Cup in Qatar",
+        authors: "Edited by Nikolay Kozhanov, Mahfoud Amara, and Mahjoob Zweiri",
+        ref: "Routledge, London.",
+        url: "https://doi.org/10.4324/9781003453246",
+        summary: "This edited volume brings together an international group of scholars to provide the first comprehensive, multi-disciplinary academic assessment of the 2022 FIFA World Cup in Qatar. The book addresses the tournament's geopolitical significance, its impact on Gulf regionalism, questions of labour rights, legacy planning, cultural diplomacy, media narratives, and fan experiences. It situates the event within broader debates about sport mega-events in non-Western settings.",
+        contribution: "Establishes the definitive scholarly reference on the 2022 World Cup. By assembling diverse disciplinary perspectives, the volume moves the academic discussion beyond polarised commentary into nuanced, evidence-based analysis of what the tournament revealed about global sport governance, postcolonial agency, and the politics of hosting.",
+        tags: ["Mega-events & FIFA World Cup", "Sport policy & governance", "Media & discourse", "Identity & nation-building"]
+    },
+    {
+        year: "2024", type: "Chapter",
+        title: "Why Qatar's Hosting of the 2022 FIFA World Cup Matters",
+        authors: "Mahfoud Amara and Youcef Bouandel",
+        ref: "In: Research Handbook on Major Sporting Events, Edward Elgar.",
+        url: "https://doi.org/10.4337/9781800885653.00048",
+        summary: "This chapter argues that Qatar's hosting of the 2022 FIFA World Cup represents a transformative moment in global sport governance and mega-event politics. It examines why the tournament generated unprecedented controversy \u2013 from corruption allegations and labour rights concerns to cultural and geopolitical anxieties \u2013 and how these controversies exposed structural biases in how the Global North evaluates non-Western hosts. The analysis draws on postcolonial theory and sport diplomacy frameworks.",
+        contribution: "Reframes the debate about the Qatar World Cup from one of deficit and scandal toward a structural critique of the global sport system itself. Demonstrates that the controversy was as much about Western anxieties regarding non-Western agency in global governance as it was about Qatar's specific shortcomings.",
+        tags: ["Mega-events & FIFA World Cup", "Media & discourse", "Identity & nation-building"]
+    }
+];
+
+/* ── MARKER POSITIONS (spaced along the promenade) ── */
+const POSITIONS = [
+    { bottom: '10%', left: '6%' },
+    { bottom: '10%', left: '17%' },
+    { bottom: '10%', left: '28%' },
+    { bottom: '10%', left: '39%' },
+    { bottom: '10%', left: '50%' },
+    { bottom: '10%', left: '61%' },
+    { bottom: '10%', left: '72%' },
+    { bottom: '10%', left: '83%' },
+    { bottom: '10%', left: '94%' }
+];
+
+const markerLayer = document.getElementById('marker-layer');
+const srList = document.getElementById('sr-pub-list');
+let activeMarker = null;
+
+DATA.forEach((paper, index) => {
+    const marker = document.createElement('div');
+    marker.className = 'corniche-marker' + (paper.type === 'Edited Volume' ? ' book-marker' : '');
+    marker.style.position = 'absolute';
+    marker.style.bottom = POSITIONS[index].bottom;
+    marker.style.left = POSITIONS[index].left;
+    marker.style.pointerEvents = 'auto';
+    marker.setAttribute('role', 'button');
+    marker.setAttribute('tabindex', '0');
+    marker.setAttribute('aria-label', paper.year + ': ' + paper.title);
+    marker.dataset.tags = paper.tags.join(',');
+    marker.dataset.index = index;
+
+    marker.innerHTML = '<div class="marker-pin"><span class="yr">' + paper.year + '</span><span class="type">' + paper.type + '</span></div><div class="marker-stem"></div><div class="marker-dot"></div>';
+
+    function activate() {
+        if (activeMarker) activeMarker.classList.remove('active');
+        marker.classList.add('active');
+        activeMarker = marker;
+        openSidebar(paper);
+    }
+    marker.addEventListener('click', activate);
+    marker.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+    markerLayer.appendChild(marker);
+
+    // SR list
+    var li = document.createElement('li');
+    var btn = document.createElement('button');
+    btn.textContent = paper.year + ' (' + paper.type + '): ' + paper.title + ' \u2014 ' + paper.authors;
+    btn.style.cssText = 'background:none;border:none;cursor:pointer;text-align:left;font-size:14px;padding:6px 0;color:var(--maroon);text-decoration:underline;';
+    btn.addEventListener('click', activate);
+    li.appendChild(btn);
+    srList.appendChild(li);
+});
+
+function openSidebar(paper) {
+    document.getElementById('panel-empty').style.display = 'none';
+    document.getElementById('panel-content').style.display = 'flex';
+    document.getElementById('panel-label').textContent = paper.year + ' \u2022 ' + paper.type;
+
+    var body = document.getElementById('panel-body');
+    body.innerHTML = '<article class="pub-card" aria-label="Publication: ' + paper.title + '">' +
+        '<span class="pub-year">' + paper.year + '</span>' +
+        '<span class="pub-type">' + paper.type + '</span>' +
+        '<h3 class="pub-title">' + paper.title + '</h3>' +
+        '<p class="pub-authors">' + paper.authors + '</p>' +
+        '<p class="pub-ref">' + paper.ref + '</p>' +
+        '<div class="section-title">Summary</div>' +
+        '<p class="pub-summary">' + paper.summary + '</p>' +
+        '<div class="contrib" role="note"><div class="section-title">Theoretical Contribution</div><p>' + paper.contribution + '</p></div>' +
+        '<a href="' + paper.url + '" target="_blank" rel="noopener noreferrer" class="pub-link" aria-label="Access full publication: ' + paper.title + '">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+        'Access via DOI / Publisher</a></article>';
+    body.focus();
+    document.getElementById('corniche-status').textContent = 'VIEWING: ' + paper.year + ' \u2022 ' + paper.type.toUpperCase();
+}
+
+function closePanel() {
+    if (activeMarker) activeMarker.classList.remove('active');
+    activeMarker = null;
+    document.getElementById('panel-empty').style.display = 'flex';
+    document.getElementById('panel-content').style.display = 'none';
+    document.getElementById('corniche-status').textContent = 'CORNICHE WALK \u2022 9 PUBLICATIONS \u2022 2005 \u2013 2024';
+}
+
+/* ── FILTERS ── */
+function activatePill(pill) {
+    var theme = pill.dataset.theme;
+    document.querySelectorAll('.corniche-marker').forEach(function(m) {
+        if (m.dataset.tags && m.dataset.tags.indexOf(theme) !== -1) {
+            m.style.opacity = '1'; m.style.transform = 'translateX(-50%) scale(1.1)';
+        } else {
+            m.style.opacity = '0.2'; m.style.transform = 'translateX(-50%) scale(0.85)';
+        }
+    });
+    document.getElementById('clear-btn').style.display = 'inline-block';
+    document.querySelectorAll('.pill').forEach(function(p) { p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
+    pill.classList.add('active');
+    pill.setAttribute('aria-pressed','true');
+    document.getElementById('corniche-status').textContent = 'FILTER: ' + theme.toUpperCase();
+}
+
+document.querySelectorAll('.pill').forEach(function(pill) {
+    pill.addEventListener('click', function() { activatePill(pill); });
+    pill.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activatePill(pill); } });
+});
+
+function clearTheme() {
+    document.querySelectorAll('.corniche-marker').forEach(function(m) { m.style.opacity = '1'; m.style.transform = 'translateX(-50%) scale(1)'; });
+    document.getElementById('clear-btn').style.display = 'none';
+    document.querySelectorAll('.pill').forEach(function(p) { p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
+    document.getElementById('corniche-status').textContent = 'CORNICHE WALK \u2022 9 PUBLICATIONS \u2022 2005 \u2013 2024';
+}
+
+/* ── CSV EXPORT ── */
+function downloadCSV() {
+    var csv = 'Year,Type,Title,Authors,Reference,URL,Summary,Contribution\n';
+    DATA.forEach(function(p) {
+        csv += p.year + ',"' + p.type + '","' + p.title.replace(/"/g,'""') + '","' + p.authors.replace(/"/g,'""') + '","' + p.ref.replace(/"/g,'""') + '","' + p.url + '","' + p.summary.replace(/"/g,'""') + '","' + p.contribution.replace(/"/g,'""') + '"\n';
+    });
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'Amara_Qatar_Publications.csv'; a.click();
+}
+</script>
+</body>
+</html>
