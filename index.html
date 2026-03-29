@@ -21,13 +21,141 @@
         .skip-link:focus { top: 0; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-        /* ── NAV ── */
-        .eco-nav { flex: 0 0 auto; background: #111; color: #fff; padding: 10px 25px; border-bottom: 2px solid var(--maroon); z-index: 1001; }
-        .eco-container { display: flex; justify-content: space-between; align-items: center; max-width: 1600px; margin: 0 auto; flex-wrap: wrap; gap: 8px; }
-        .eco-label { font-size: 10px; font-weight: 800; color: #888; text-transform: uppercase; letter-spacing: 1px; }
-        .eco-links { display: flex; gap: 18px; flex-wrap: wrap; }
-        .eco-links a { color: #fff; text-decoration: none; font-size: 11px; font-weight: 600; transition: 0.3s; }
-        .eco-links a:hover { color: var(--gold); }
+        /* ════════════════════════════════════════
+           ECOSYSTEM BANNER — redesigned
+        ════════════════════════════════════════ */
+        .eco-nav {
+            flex: 0 0 auto;
+            background: linear-gradient(135deg, #1a0a12 0%, #5a0e26 40%, var(--maroon) 70%, #6b0f2b 100%);
+            border-bottom: 2px solid var(--gold);
+            z-index: 1001;
+            position: relative;
+            overflow: hidden;
+        }
+        /* diagonal line texture */
+        .eco-nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -55deg,
+                transparent,
+                transparent 20px,
+                rgba(212,175,55,0.04) 20px,
+                rgba(212,175,55,0.04) 21px
+            );
+            pointer-events: none;
+        }
+        .eco-inner {
+            display: flex;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 13px 25px;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LEFT: label block */
+        .eco-label-block {
+            flex: 0 0 auto;
+            border-right: 1px solid rgba(212,175,55,0.30);
+            padding-right: 18px;
+            margin-right: 2px;
+        }
+        .eco-eyebrow {
+            display: block;
+            font-size: 8.5px;
+            font-weight: 800;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.75;
+            margin-bottom: 2px;
+        }
+        .eco-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            line-height: 1.2;
+            letter-spacing: 0.3px;
+        }
+
+        /* CENTRE: links */
+        .eco-links {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            align-items: center;
+            flex: 1;
+        }
+        .eco-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(212,175,55,0.25);
+            background: rgba(255,255,255,0.07);
+            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.15px;
+            line-height: 1;
+        }
+        .eco-links a:hover {
+            background: rgba(212,175,55,0.20);
+            border-color: rgba(212,175,55,0.65);
+            color: var(--gold);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.30);
+        }
+        .eco-links a .eco-arrow {
+            font-size: 9px;
+            opacity: 0.55;
+            transition: transform 0.2s, opacity 0.2s;
+            display: inline-block;
+        }
+        .eco-links a:hover .eco-arrow {
+            transform: translateX(2px);
+            opacity: 1;
+        }
+
+        /* RIGHT: live badge */
+        .eco-badge {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(0,0,0,0.30);
+            border: 1px solid rgba(212,175,55,0.20);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9.5px;
+            color: rgba(212,175,55,0.70);
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+        }
+        .eco-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--gold);
+            animation: eco-pulse 2.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes eco-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--gold); }
+            50%       { opacity: 0.35; box-shadow: 0 0 2px var(--gold); }
+        }
 
         /* ── HEADER ── */
         .hdr { flex: 0 0 auto; padding: 14px 25px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; z-index: 1001; }
@@ -55,33 +183,28 @@
 
         /* ── CORNICHE SCENE ── */
         .corniche-container { flex: 1 1 auto; position: relative; overflow: hidden; z-index: 1; }
-
         .sky { position: absolute; top: 0; left: 0; right: 0; height: 42%; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%); z-index: 1; }
         .sun { position: absolute; top: 10%; right: 14%; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle, #fff8e1 0%, #ffd54f 35%, transparent 70%); box-shadow: 0 0 50px 20px rgba(255,213,79,0.25); z-index: 2; }
 
-        /* SKYLINE */
         .skyline { position: absolute; bottom: 58%; left: 0; right: 0; height: 180px; z-index: 3; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 8%; }
         .bldg { background: linear-gradient(180deg, #1e3448 0%, #162838 100%); position: relative; flex-shrink: 0; border-radius: 2px 2px 0 0; }
         .bldg::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(255,200,50,0.06) 7px, rgba(255,200,50,0.06) 9px), repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,200,50,0.04) 10px, rgba(255,200,50,0.04) 12px); }
         .b1{width:16px;height:70px;} .b2{width:22px;height:105px;border-radius:6px 6px 0 0;} .b3{width:12px;height:80px;} .b4{width:28px;height:145px;border-radius:3px 3px 0 0;} .b5{width:18px;height:115px;}
-        .b-torch{width:14px;height:170px;border-radius:50% 50% 0 0;background:linear-gradient(180deg, var(--gold) 0%, #1e3448 12%);} 
+        .b-torch{width:14px;height:170px;border-radius:50% 50% 0 0;background:linear-gradient(180deg, var(--gold) 0%, #1e3448 12%);}
         .b6{width:24px;height:125px;border-radius:4px 4px 0 0;} .b7{width:16px;height:95px;}
         .b-mia{width:36px;height:60px;background:linear-gradient(180deg,#2a3e50 0%,#1e3448 100%);position:relative;}
         .b-mia::before{content:'';position:absolute;top:-18px;left:4px;right:4px;height:18px;background:#2a3e50;border-radius:3px 3px 0 0;}
         .b8{width:14px;height:78px;} .b9{width:20px;height:92px;border-radius:2px 2px 0 0;} .b10{width:10px;height:65px;} .b11{width:24px;height:130px;} .b12{width:15px;height:75px;} .b13{width:18px;height:100px;border-radius:4px 4px 0 0;} .b14{width:12px;height:60px;}
         .b-gap{width:6px;height:0;}
 
-        /* SEA */
         .sea { position: absolute; top: 42%; left: 0; right: 0; bottom: 38%; background: linear-gradient(180deg, var(--sea-dark) 0%, var(--sea-mid) 50%, var(--sea-light) 100%); z-index: 4; overflow: hidden; }
         .wave { position: absolute; width: 200%; height: 6px; background: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.05) 50px, rgba(255,255,255,0.05) 100px); animation: waveMove 10s linear infinite; }
         .wave-1{top:25%;opacity:0.6;} .wave-2{top:50%;opacity:0.3;animation-duration:14s;animation-direction:reverse;} .wave-3{top:75%;opacity:0.4;animation-duration:12s;}
         @keyframes waveMove { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
 
-        /* PROMENADE */
         .promenade { position: absolute; bottom: 0; left: 0; right: 0; height: 38%; z-index: 5; }
         .promenade-wall { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #a8a090, #c0b8a8, #a8a090); box-shadow: 0 -2px 6px rgba(0,0,0,0.1); }
         .promenade-surface { position: absolute; top: 6px; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #d0cbc0 0%, #c4beb2 30%, #b8b2a6 100%); background-image: repeating-linear-gradient(90deg, transparent, transparent 70px, rgba(0,0,0,0.025) 70px, rgba(0,0,0,0.025) 71px), repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(0,0,0,0.015) 35px, rgba(0,0,0,0.015) 36px); }
-
         .walk-path { position: absolute; top: 40%; left: 4%; right: 4%; height: 3px; background: rgba(138,21,56,0.15); border-radius: 2px; z-index: 6; }
         .walk-path::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, rgba(138,21,56,0.12), rgba(138,21,56,0.12) 12px, transparent 12px, transparent 22px); border-radius: 2px; }
 
@@ -92,21 +215,11 @@
         .marker-pin .type { font-size: 7px; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.3px; }
         .marker-stem { width: 2px; height: 18px; background: linear-gradient(180deg, var(--maroon), rgba(138,21,56,0.15)); }
         .marker-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 6px rgba(212,175,55,0.5); }
-
         .corniche-marker:hover .marker-pin, .corniche-marker.active .marker-pin { background: var(--gold); color: #111; border-color: #fff; transform: scale(1.15); box-shadow: 0 8px 25px rgba(212,175,55,0.5); }
         .corniche-marker:hover .marker-stem, .corniche-marker.active .marker-stem { background: linear-gradient(180deg, var(--gold), rgba(212,175,55,0.15)); }
-
-        /* Edited volume marker */
         .corniche-marker.book-marker .marker-pin { background: var(--gold); color: #111; border-color: #fff; }
         .corniche-marker.book-marker:hover .marker-pin, .corniche-marker.book-marker.active .marker-pin { background: #fff; color: var(--maroon); border-color: var(--gold); }
-
         .corniche-status { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.55); color: var(--gold); padding: 7px 18px; border-radius: 20px; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 1px; z-index: 20; backdrop-filter: blur(4px); white-space: nowrap; }
-
-        /* DECORATIVE */
-        .palm-tree { position: absolute; z-index: 7; display: flex; flex-direction: column; align-items: center; }
-        .palm-trunk-el { width: 3px; background: linear-gradient(180deg, #7a6245, #5a4230); border-radius: 1px; }
-        .palm-crown-el { position: relative; width: 30px; height: 15px; }
-        .frond { position: absolute; height: 2px; background: #2a6e35; border-radius: 0 8px 8px 0; transform-origin: left center; left: 50%; }
 
         /* ── PANEL ── */
         .panel { flex: 0 0 560px; width: 560px; background: #fff; border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; z-index: 1000; box-shadow: -4px 0 20px rgba(0,0,0,0.05); }
@@ -117,7 +230,6 @@
         .close-panel { background: none; border: none; font-size: 22px; cursor: pointer; color: #aaa; transition: 0.2s; }
         .close-panel:hover { color: var(--maroon); }
         .panel-body { flex: 1 1 auto; overflow-y: auto; padding: 28px; scroll-behavior: smooth; }
-
         .pub-card { border: 1px solid #eee; padding: 28px; border-radius: 10px; margin-bottom: 20px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
         .pub-year { display: inline-block; font-size: 11px; font-weight: 900; color: var(--maroon); text-transform: uppercase; letter-spacing: 1px; background: #fdf2f5; padding: 5px 10px; border-radius: 4px; margin-bottom: 12px; }
         .pub-type { display: inline-block; font-size: 10px; font-weight: 700; color: var(--gold); background: #faf5e8; padding: 4px 8px; border-radius: 3px; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -135,12 +247,14 @@
             .main-content { flex-direction: column; }
             .corniche-container { flex: 1 1 45vh; height: 45vh; }
             .panel { flex: 1 1 auto; width: 100%; border-left: none; border-top: 1px solid var(--border); }
+            .eco-inner { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+            .eco-label-block { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(212,175,55,0.20); padding-bottom: 8px; width: 100%; }
+            .eco-badge { display: none; }
         }
         @media(prefers-reduced-motion:reduce) {
             .wave { animation: none !important; }
-            .corniche-marker { transition: none !important; }
-            .marker-pin { transition: none !important; }
-            .btn-export, .pub-link, .pill { transition: none !important; }
+            .corniche-marker, .marker-pin, .btn-export, .pub-link, .pill, .eco-links a { transition: none !important; }
+            @keyframes eco-pulse { 0%,100% { opacity:1; } }
         }
     </style>
 </head>
@@ -149,15 +263,33 @@
 <a class="skip-link" href="#panel">Skip to publication panel</a>
 
 <div class="shell">
-    <nav class="eco-nav" aria-label="Digital research ecosystem">
-        <div class="eco-container">
-            <span class="eco-label">Digital Research Ecosystem:</span>
+
+    <!-- ════ ECOSYSTEM BANNER ════ -->
+    <nav class="eco-nav" aria-label="Digital Research Ecosystem — related platforms by Prof. Mahfoud Amara">
+        <div class="eco-inner">
+            <div class="eco-label-block">
+                <span class="eco-eyebrow">Prof. Mahfoud Amara</span>
+                <span class="eco-heading">Digital Research Ecosystem</span>
+            </div>
             <div class="eco-links">
-                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-in-the-Peninsula-/" target="_blank" rel="noopener noreferrer">The Peninsula Archive</a>
-                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-Publications-Arab-World/" target="_blank" rel="noopener noreferrer">Arab World Publications</a>
-                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-webpage-/index.html" target="_blank" rel="noopener noreferrer">Personal Webpage</a>
-                <a href="https://mahfoudm33.github.io/Sport-in-Islam-and-Muslim-Communities-Project/" target="_blank" rel="noopener noreferrer">Sport in Islam &amp; Muslim Communities</a>
-                <a href="https://mahfoudm33.github.io/Sport-and-Algerian-Studies/" target="_blank" rel="noopener noreferrer">Sport & Algerian Studies</a>
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-in-the-Peninsula-/" target="_blank" rel="noopener noreferrer">
+                    <span class="eco-arrow">→</span> The Peninsula Archive
+                </a>
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-Publications-Arab-World/" target="_blank" rel="noopener noreferrer">
+                    <span class="eco-arrow">→</span> Arab World Publications
+                </a>
+                <a href="https://mahfoudm33.github.io/Dr-Mahfoud-Amara-webpage-/index.html" target="_blank" rel="noopener noreferrer">
+                    <span class="eco-arrow">→</span> Personal Webpage
+                </a>
+                <a href="https://mahfoudm33.github.io/Sport-in-Islam-and-Muslim-Communities-Project/" target="_blank" rel="noopener noreferrer">
+                    <span class="eco-arrow">→</span> Sport in Islam &amp; Muslim Communities
+                </a>
+                <a href="https://mahfoudm33.github.io/Sport-and-Algerian-Studies/" target="_blank" rel="noopener noreferrer">
+                    <span class="eco-arrow">→</span> Sport &amp; Algerian Studies
+                </a>
+            </div>
+            <div class="eco-badge" aria-hidden="true">
+                <span class="eco-dot"></span>5 PLATFORMS · LIVE
             </div>
         </div>
     </nav>
@@ -217,9 +349,7 @@
                 </div>
             </div>
 
-            <!-- Markers injected by JS -->
             <div id="marker-layer" style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;pointer-events:none;"></div>
-
             <div class="corniche-status" id="corniche-status" aria-hidden="true">CORNICHE WALK &bull; 9 PUBLICATIONS &bull; 2005 &ndash; 2024</div>
         </div>
 
@@ -334,7 +464,6 @@ const DATA = [
     }
 ];
 
-/* ── MARKER POSITIONS (spaced along the promenade) ── */
 const POSITIONS = [
     { bottom: '10%', left: '6%' },
     { bottom: '10%', left: '17%' },
@@ -363,7 +492,6 @@ DATA.forEach((paper, index) => {
     marker.setAttribute('aria-label', paper.year + ': ' + paper.title);
     marker.dataset.tags = paper.tags.join(',');
     marker.dataset.index = index;
-
     marker.innerHTML = '<div class="marker-pin"><span class="yr">' + paper.year + '</span><span class="type">' + paper.type + '</span></div><div class="marker-stem"></div><div class="marker-dot"></div>';
 
     function activate() {
@@ -376,7 +504,6 @@ DATA.forEach((paper, index) => {
     marker.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
     markerLayer.appendChild(marker);
 
-    // SR list
     var li = document.createElement('li');
     var btn = document.createElement('button');
     btn.textContent = paper.year + ' (' + paper.type + '): ' + paper.title + ' \u2014 ' + paper.authors;
@@ -390,7 +517,6 @@ function openSidebar(paper) {
     document.getElementById('panel-empty').style.display = 'none';
     document.getElementById('panel-content').style.display = 'flex';
     document.getElementById('panel-label').textContent = paper.year + ' \u2022 ' + paper.type;
-
     var body = document.getElementById('panel-body');
     body.innerHTML = '<article class="pub-card" aria-label="Publication: ' + paper.title + '">' +
         '<span class="pub-year">' + paper.year + '</span>' +
@@ -416,7 +542,6 @@ function closePanel() {
     document.getElementById('corniche-status').textContent = 'CORNICHE WALK \u2022 9 PUBLICATIONS \u2022 2005 \u2013 2024';
 }
 
-/* ── FILTERS ── */
 function activatePill(pill) {
     var theme = pill.dataset.theme;
     document.querySelectorAll('.corniche-marker').forEach(function(m) {
@@ -445,7 +570,6 @@ function clearTheme() {
     document.getElementById('corniche-status').textContent = 'CORNICHE WALK \u2022 9 PUBLICATIONS \u2022 2005 \u2013 2024';
 }
 
-/* ── CSV EXPORT ── */
 function downloadCSV() {
     var csv = 'Year,Type,Title,Authors,Reference,URL,Summary,Contribution\n';
     DATA.forEach(function(p) {
