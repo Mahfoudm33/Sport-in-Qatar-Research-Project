@@ -15,7 +15,7 @@ This project is part of Dr. Amara's **Digital Research Ecosystem** — a suite o
 | [The Peninsula Archive](https://mahfoudm33.github.io/Dr-Mahfoud-Amara-in-the-Peninsula-/) | Media presence in the Arabian Peninsula |
 | [Arab World Publications](https://mahfoudm33.github.io/Dr-Mahfoud-Amara-Publications-Arab-World/) | Publications on the Arab world |
 | [Sport in Islam & Muslim Communities](https://mahfoudm33.github.io/Sport-in-Islam-and-Muslim-Communities-Project/) | Religion, sport, and society |
-| [The Academic Stadium (Algeria)](https://mahfoudm33.github.io/Dr-Mahfoud-Amara-Publications-Algeria/) | Sport, society & culture in Algeria |
+| [The Academic Stadium (Algeria)](https://mahfoudm33.github.io/Sport-and-Algerian-Studies/) | Sport, society & culture in Algeria |
 | **The Corniche Walk (Qatar)** | **Sport, policy & society in Qatar** |
 | [Personal Webpage](https://mahfoudm33.github.io/Dr-Mahfoud-Amara-webpage-/index.html) | Academic profile and contacts |
 
@@ -118,11 +118,11 @@ The work is characterised by a commitment to decentring dominant Western epistem
 ## Author
 
 **Dr. Mahfoud Amara, PhD, FHEA**
-Associate Professor in Sport Social Sciences & Management
+Associate Professor in Sport Management and Social Sciences
 College of Sport Sciences, Qatar University
 
 - ORCID: [0000-0002-1418-6710](https://orcid.org/0000-0002-1418-6710)
-- Faculty page: [qufaculty.qu.edu.qa/mamara](http://qufaculty.qu.edu.qa/mamara/)
+- Faculty page: [qufaculty.qu.edu.qa/mamara](https://qufaculty.qu.edu.qa/mamara/)
 
 ---
 
